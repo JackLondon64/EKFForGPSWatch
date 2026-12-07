@@ -1,0 +1,729 @@
+[ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Activity,1,14,22]; ]
+import Toybox.Activity;
+[ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [ActivityRecording,2,14,31]; ]
+import Toybox.ActivityRecording;
+[ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [Lang,3,14,18]; ]
+import Toybox.Lang;
+[ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 4; @symbol_importdef<0> = [Toybox,4,7,13]; @symbol_importdef<1> = [Position,4,14,22]; ]
+import Toybox.Position;
+[ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 5; @symbol_importdef<0> = [Toybox,5,7,13]; @symbol_importdef<1> = [Sensor,5,14,20]; ]
+import Toybox.Sensor;
+[ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 6; @symbol_importdef<0> = [Toybox,6,7,13]; @symbol_importdef<1> = [SensorLogging,6,14,27]; ]
+import Toybox.SensorLogging;
+[ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 7; @symbol_importdef<0> = [Toybox,7,7,13]; @symbol_importdef<1> = [WatchUi,7,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 8; @symbol_importdef<0> = [Toybox,8,7,13]; @symbol_importdef<1> = [System,8,14,20]; ]
+import Toybox.System;
+[ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 10; @symbol_classdef = [SensorManager,10,6,19]; ]
+class SensorManager {
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 10; ]
+    <init> {
+    }
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 10; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 11; @position = 8; @symbol_vardef = [running,11,8,15]; @symbol_type<0> = [Boolean,11,19,26]; ]
+    var running as Boolean = false;
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 12; @position = 8; @symbol_vardef = [status,12,8,14]; @symbol_type<0> = [String,12,18,24]; ]
+    var status as String = "Ready";
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 14; @position = 8; @symbol_vardef = [motionCallbacks,14,8,23]; @symbol_type<0> = [Number,14,27,33]; ]
+    var motionCallbacks as Number = 0;
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 15; @position = 8; @symbol_vardef = [sampleCount,15,8,19]; @symbol_type<0> = [Number,15,23,29]; ]
+    var sampleCount as Number = 0;
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 16; @position = 8; @symbol_vardef = [gpsCallbacks,16,8,20]; @symbol_type<0> = [Number,16,24,30]; ]
+    var gpsCallbacks as Number = 0;
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 18; @position = 8; @symbol_vardef = [accelX,18,8,14]; @symbol_type<0> = [String,18,18,24]; ]
+    var accelX as String = "--";
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 19; @position = 8; @symbol_vardef = [accelY,19,8,14]; @symbol_type<0> = [String,19,18,24]; ]
+    var accelY as String = "--";
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 20; @position = 8; @symbol_vardef = [accelZ,20,8,14]; @symbol_type<0> = [String,20,18,24]; ]
+    var accelZ as String = "--";
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 21; @position = 8; @symbol_vardef = [latitude,21,8,16]; @symbol_type<0> = [String,21,20,26]; ]
+    var latitude as String = "--";
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 22; @position = 8; @symbol_vardef = [longitude,22,8,17]; @symbol_type<0> = [String,22,21,27]; ]
+    var longitude as String = "--";
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 23; @position = 8; @symbol_vardef = [gpsStatus,23,8,17]; @symbol_type<0> = [String,23,21,27]; ]
+    var gpsStatus as String = "Waiting for GPS";
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 25; @position = 16; @symbol_vardef = [_logger,25,16,23]; @symbol_type<0> = [SensorLogging,25,27,40]; @symbol_type<1> = [SensorLogger,25,41,53]; ]
+    private
+    var _logger as SensorLogging.SensorLogger or Null = null;
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 26; @position = 16; @symbol_vardef = [_session,26,16,24]; @symbol_type<0> = [ActivityRecording,26,28,45]; @symbol_type<1> = [Session,26,46,53]; ]
+    private
+    var _session as ActivityRecording.Session or Null = null;
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 28; @symbol_functiondef = [initialize,28,13,23]; ]
+    function initialize() as Void {
+    }
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 31; @symbol_functiondef = [start,31,13,18]; ]
+    function start() as Void {
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_31_29_109_4_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 32 8 ]
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_32_8_34_8_if_stmt:
+        symbol [ running %tmp.2 32 12 19 ];
+        %tmp.2 = getv ? :running;
+        bf %tmp.2 @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_32_8_34_8_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_32_8_34_8_if_true:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_32_21_34_8_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 33 12 ]
+        ret ?;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_32_21_34_8_stop:
+        goto @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_32_8_34_8_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_32_8_34_8_if_end:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 37 8 ]
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_37_8_40_8_if_stmt:
+        symbol [ _session %tmp.4 37 12 20 ];
+        %tmp.4 = getv ? :_session;
+        %tmp.5 = null;
+        %tmp.6 = ne %tmp.4 %tmp.5;
+        bf %tmp.6 @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_37_8_40_8_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_37_8_40_8_if_true:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_37_30_40_8_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 38 12 ]
+        %tmp.7 = self;
+        symbol [ stop %tmp.8 38 12 16 ];
+        %tmp.8 = getv function %tmp.7 :stop;
+        invoke %tmp.7 %tmp.8();
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 39 12 ]
+        ret ?;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_37_30_40_8_stop:
+        goto @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_37_8_40_8_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_37_8_40_8_if_end:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 42 8 ]
+        %tmp.9 = 0;
+        symbol [ motionCallbacks ? 42 8 23 ];
+        putv self :motionCallbacks %tmp.9;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 43 8 ]
+        %tmp.10 = 0;
+        symbol [ sampleCount ? 43 8 19 ];
+        putv self :sampleCount %tmp.10;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 44 8 ]
+        %tmp.11 = 0;
+        symbol [ gpsCallbacks ? 44 8 20 ];
+        putv self :gpsCallbacks %tmp.11;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 45 8 ]
+        %tmp.12 = "--";
+        symbol [ accelX ? 45 8 14 ];
+        putv self :accelX %tmp.12;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 46 8 ]
+        %tmp.13 = "--";
+        symbol [ accelY ? 46 8 14 ];
+        putv self :accelY %tmp.13;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 47 8 ]
+        %tmp.14 = "--";
+        symbol [ accelZ ? 47 8 14 ];
+        putv self :accelZ %tmp.14;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 51 8 ]
+        symbol [ Sensor %tmp.15 51 8 14 ];
+        %tmp.15 = getm $.Toybox.Sensor;
+        symbol [ registerSensorDataListener %tmp.16 51 15 41 ];
+        %tmp.16 = getv function %tmp.15 :registerSensorDataListener;
+        %tmp.17 = self;
+        symbol [ method %tmp.18 52 12 18 ];
+        %tmp.18 = getv function %tmp.17 :method;
+        %tmp.20 = const :onMotion;
+        symbol [ onMotion %tmp.20 52 20 28 const ];
+        %tmp.21 = invoke %tmp.17 %tmp.18(%tmp.20);
+        %tmp.22 = newd 2;
+        %tmp.24 = const :period;
+        symbol [ period %tmp.24 54 17 23 const ];
+        %tmp.25 = 1;
+        %tmp.26 = dup %tmp.22;
+        %tmp.27 = aputv %tmp.26 %tmp.24 %tmp.25;
+        %tmp.29 = const :accelerometer;
+        symbol [ accelerometer %tmp.29 55 17 30 const ];
+        %tmp.30 = newd 2;
+        %tmp.32 = const :enabled;
+        symbol [ enabled %tmp.32 56 21 28 const ];
+        %tmp.33 = true;
+        %tmp.34 = dup %tmp.30;
+        %tmp.35 = aputv %tmp.34 %tmp.32 %tmp.33;
+        %tmp.37 = const :sampleRate;
+        symbol [ sampleRate %tmp.37 57 21 31 const ];
+        %tmp.38 = 25;
+        %tmp.39 = dup %tmp.35;
+        %tmp.40 = aputv %tmp.39 %tmp.37 %tmp.38;
+        %tmp.41 = dup %tmp.27;
+        %tmp.42 = aputv %tmp.41 %tmp.29 %tmp.40;
+        invoke %tmp.15 %tmp.16(%tmp.21, %tmp.42);
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 65 8 ]
+        [ "_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_31_29_109_4_start" "_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_31_29_109_4_stop" ]
+        %logger.1 = local;
+        symbol [ logger %logger.1 65 12 18 ];
+        symbol [ SensorLogging %tmp.45 65 25 38 ];
+        %tmp.45 = getm $.Toybox.SensorLogging;
+        symbol [ SensorLogger %tmp.46 65 39 51 ];
+        %tmp.46 = getv function ? %tmp.45 :SensorLogger;
+        %tmp.47 = newd 3;
+        %tmp.49 = const :accelerometer;
+        symbol [ accelerometer %tmp.49 66 13 26 const ];
+        %tmp.50 = newd 1;
+        %tmp.52 = const :enabled;
+        symbol [ enabled %tmp.52 67 17 24 const ];
+        %tmp.53 = true;
+        %tmp.54 = dup %tmp.50;
+        %tmp.55 = aputv %tmp.54 %tmp.52 %tmp.53;
+        %tmp.56 = dup %tmp.47;
+        %tmp.57 = aputv %tmp.56 %tmp.49 %tmp.55;
+        %tmp.59 = const :gyroscope;
+        symbol [ gyroscope %tmp.59 69 13 22 const ];
+        %tmp.60 = newd 1;
+        %tmp.62 = const :enabled;
+        symbol [ enabled %tmp.62 70 17 24 const ];
+        %tmp.63 = true;
+        %tmp.64 = dup %tmp.60;
+        %tmp.65 = aputv %tmp.64 %tmp.62 %tmp.63;
+        %tmp.66 = dup %tmp.57;
+        %tmp.67 = aputv %tmp.66 %tmp.59 %tmp.65;
+        %tmp.69 = const :synchronous;
+        symbol [ synchronous %tmp.69 72 13 24 const ];
+        %tmp.70 = false;
+        %tmp.71 = dup %tmp.67;
+        %tmp.72 = aputv %tmp.71 %tmp.69 %tmp.70;
+        %tmp.43 = newc %tmp.46 (%tmp.72);
+        lputv %logger.1 %tmp.43;
+        symbol [ logger %logger.1 65 12 18 ];
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 75 8 ]
+        [ "_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_31_29_109_4_start" "_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_31_29_109_4_stop" ]
+        %session.2 = local;
+        symbol [ session %session.2 75 12 19 ];
+        symbol [ ActivityRecording %tmp.73 75 22 39 ];
+        %tmp.73 = getm $.Toybox.ActivityRecording;
+        symbol [ createSession %tmp.74 75 40 53 ];
+        %tmp.74 = getv function %tmp.73 :createSession;
+        %tmp.75 = newd 3;
+        %tmp.77 = const :name;
+        symbol [ name %tmp.77 76 13 17 const ];
+        %tmp.78 = "Sensor Collection";
+        %tmp.79 = dup %tmp.75;
+        %tmp.80 = aputv %tmp.79 %tmp.77 %tmp.78;
+        %tmp.82 = const :sport;
+        symbol [ sport %tmp.82 77 13 18 const ];
+        symbol [ Activity %tmp.83 77 22 30 ];
+        %tmp.83 = getm $.Toybox.Activity;
+        symbol [ SPORT_GENERIC %tmp.84 77 31 44 ];
+        %tmp.84 = getv %tmp.83 :SPORT_GENERIC;
+        %tmp.85 = dup %tmp.80;
+        %tmp.86 = aputv %tmp.85 %tmp.82 %tmp.84;
+        %tmp.88 = const :sensorLogger;
+        symbol [ sensorLogger %tmp.88 78 13 25 const ];
+        %tmp.89 = lgetv %logger.1;
+        symbol [ logger %tmp.89 78 29 35 ];
+        %tmp.90 = dup %tmp.86;
+        %tmp.91 = aputv %tmp.90 %tmp.88 %tmp.89;
+        %tmp.92 = invoke %tmp.73 %tmp.74(%tmp.91);
+        lputv %session.2 %tmp.92;
+        symbol [ session %session.2 75 12 19 ];
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 81 8 ]
+        %tmp.93 = lgetv %logger.1;
+        symbol [ logger %tmp.93 81 18 24 ];
+        symbol [ _logger ? 81 8 15 ];
+        putv self :_logger %tmp.93;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 82 8 ]
+        %tmp.94 = lgetv %session.2;
+        symbol [ session %tmp.94 82 19 26 ];
+        symbol [ _session ? 82 8 16 ];
+        putv self :_session %tmp.94;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 83 8 ]
+        [ "_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_31_29_109_4_start" "_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_31_29_109_4_stop" ]
+        %heading.3 = local;
+        symbol [ heading %heading.3 83 12 19 ];
+        symbol [ Sensor %tmp.95 83 22 28 ];
+        %tmp.95 = getm $.Toybox.Sensor;
+        symbol [ getInfo %tmp.96 83 29 36 ];
+        %tmp.96 = getv function %tmp.95 :getInfo;
+        %tmp.97 = invoke %tmp.95 %tmp.96();
+        symbol [ heading %tmp.98 83 39 46 ];
+        %tmp.98 = getv %tmp.97 :heading;
+        lputv %heading.3 %tmp.98;
+        symbol [ heading %heading.3 83 12 19 ];
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 84 8 ]
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_84_8_88_8_if_stmt:
+        %tmp.99 = lgetv %heading.3;
+        symbol [ heading %tmp.99 84 12 19 ];
+        %tmp.100 = null;
+        %tmp.101 = ne %tmp.99 %tmp.100;
+        bf %tmp.101 @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_84_8_88_8_if_else_false;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_84_8_88_8_if_true:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_84_29_86_8_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 85 12 ]
+        symbol [ System %tmp.102 85 12 18 ];
+        %tmp.102 = getm $.Toybox.System;
+        symbol [ println %tmp.103 85 19 26 ];
+        %tmp.103 = getv function %tmp.102 :println;
+        %tmp.104 = "INITIAL_HEADING_RAD,";
+        %tmp.105 = lgetv %heading.3;
+        symbol [ heading %tmp.105 85 52 59 ];
+        %tmp.106 = as %tmp.105 { (!Null) };
+        %tmp.107 = add %tmp.104 %tmp.106;
+        invoke %tmp.102 %tmp.103(%tmp.107);
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_84_29_86_8_stop:
+        goto @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_84_8_88_8_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_84_8_88_8_if_else_false:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_86_15_88_8_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 87 12 ]
+        symbol [ System %tmp.108 87 12 18 ];
+        %tmp.108 = getm $.Toybox.System;
+        symbol [ println %tmp.109 87 19 26 ];
+        %tmp.109 = getv function %tmp.108 :println;
+        %tmp.110 = "INITIAL_HEADING_UNAVAILABLE";
+        invoke %tmp.108 %tmp.109(%tmp.110);
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_86_15_88_8_stop:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_84_8_88_8_if_end:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 89 8 ]
+        %tmp.111 = lgetv %session.2;
+        symbol [ session %tmp.111 89 18 25 ];
+        symbol [ start %tmp.112 89 26 31 ];
+        %tmp.112 = getv function %tmp.111 :start;
+        %tmp.113 = invoke %tmp.111 %tmp.112();
+        symbol [ running ? 89 8 15 ];
+        putv self :running %tmp.113;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 91 8 ]
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_91_8_105_8_if_stmt:
+        symbol [ running %tmp.115 91 13 20 ];
+        %tmp.115 = getv ? :running;
+        %tmp.116 = not %tmp.115;
+        bf %tmp.116 @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_91_8_105_8_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_91_8_105_8_if_true:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_91_22_105_8_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 92 12 ]
+        symbol [ Sensor %tmp.117 92 12 18 ];
+        %tmp.117 = getm $.Toybox.Sensor;
+        symbol [ unregisterSensorDataListener %tmp.118 92 19 47 ];
+        %tmp.118 = getv function %tmp.117 :unregisterSensorDataListener;
+        invoke %tmp.117 %tmp.118();
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 93 12 ]
+        symbol [ Position %tmp.119 93 12 20 ];
+        %tmp.119 = getm $.Toybox.Position;
+        symbol [ enableLocationEvents %tmp.120 93 21 41 ];
+        %tmp.120 = getv function %tmp.119 :enableLocationEvents;
+        symbol [ Position %tmp.121 94 16 24 ];
+        %tmp.121 = getm $.Toybox.Position;
+        symbol [ LOCATION_DISABLE %tmp.122 94 25 41 ];
+        %tmp.122 = getv %tmp.121 :LOCATION_DISABLE;
+        %tmp.123 = null;
+        invoke %tmp.119 %tmp.120(%tmp.122, %tmp.123);
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 97 12 ]
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_97_12_100_12_if_stmt:
+        %tmp.124 = lgetv %session.2;
+        symbol [ session %tmp.124 97 16 23 ];
+        symbol [ discard %tmp.125 97 24 31 ];
+        %tmp.125 = getv function %tmp.124 :discard;
+        %tmp.126 = invoke %tmp.124 %tmp.125();
+        bf %tmp.126 @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_97_12_100_12_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_97_12_100_12_if_true:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_97_35_100_12_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 98 16 ]
+        %tmp.127 = null;
+        symbol [ _session ? 98 16 24 ];
+        putv self :_session %tmp.127;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 99 16 ]
+        %tmp.128 = null;
+        symbol [ _logger ? 99 16 23 ];
+        putv self :_logger %tmp.128;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_97_35_100_12_stop:
+        goto @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_97_12_100_12_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_97_12_100_12_if_end:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 102 12 ]
+        %tmp.129 = "Start failed";
+        symbol [ status ? 102 12 18 ];
+        putv self :status %tmp.129;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 103 12 ]
+        symbol [ WatchUi %tmp.130 103 12 19 ];
+        %tmp.130 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.131 103 20 33 ];
+        %tmp.131 = getv function %tmp.130 :requestUpdate;
+        invoke %tmp.130 %tmp.131();
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 104 12 ]
+        ret ?;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_91_22_105_8_stop:
+        goto @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_91_8_105_8_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_91_8_105_8_if_end:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 107 8 ]
+        %tmp.132 = "Collecting";
+        symbol [ status ? 107 8 14 ];
+        putv self :status %tmp.132;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 108 8 ]
+        symbol [ WatchUi %tmp.133 108 8 15 ];
+        %tmp.133 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.134 108 16 29 ];
+        %tmp.134 = getv function %tmp.133 :requestUpdate;
+        invoke %tmp.133 %tmp.134();
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_31_29_109_4_stop:
+    }
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 110; @symbol_functiondef = [prepareGps,110,13,23]; ]
+    function prepareGps() as Void {
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_110_34_115_0_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 111 4 ]
+        symbol [ Position %tmp.1 111 4 12 ];
+        %tmp.1 = getm $.Toybox.Position;
+        symbol [ enableLocationEvents %tmp.2 111 13 33 ];
+        %tmp.2 = getv function %tmp.1 :enableLocationEvents;
+        symbol [ Position %tmp.3 112 8 16 ];
+        %tmp.3 = getm $.Toybox.Position;
+        symbol [ LOCATION_CONTINUOUS %tmp.4 112 17 36 ];
+        %tmp.4 = getv %tmp.3 :LOCATION_CONTINUOUS;
+        %tmp.5 = self;
+        symbol [ method %tmp.6 113 8 14 ];
+        %tmp.6 = getv function %tmp.5 :method;
+        %tmp.8 = const :onPosition;
+        symbol [ onPosition %tmp.8 113 16 26 const ];
+        %tmp.9 = invoke %tmp.5 %tmp.6(%tmp.8);
+        invoke %tmp.1 %tmp.2(%tmp.4, %tmp.9);
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_110_34_115_0_stop:
+    }
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 116; @symbol_functiondef = [onMotion,116,13,21]; @symbol_param<0> = [data,116,22,26]; @symbol_param<0>_type<0> = [Sensor,116,30,36]; @symbol_param<0>_type<1> = [SensorData,116,37,47]; ]
+    function onMotion(data as Sensor.SensorData) as Void {
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_116_57_133_4_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 117 8 ]
+        symbol [ motionCallbacks %tmp.3 117 8 23 ];
+        %tmp.3 = getv ? :motionCallbacks;
+        %tmp.4 = add %tmp.3 1;
+        symbol [ motionCallbacks ? 117 8 23 ];
+        putv self :motionCallbacks dup %tmp.4;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 118 8 ]
+        [ "_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_116_57_133_4_start" "_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_116_57_133_4_stop" ]
+        %accel.1 = local;
+        symbol [ accel %accel.1 118 12 17 ];
+        %tmp.5 = lgetv %data;
+        symbol [ data %tmp.5 118 20 24 ];
+        symbol [ accelerometerData %tmp.6 118 25 42 ];
+        %tmp.6 = getv %tmp.5 :accelerometerData;
+        lputv %accel.1 %tmp.6;
+        symbol [ accel %accel.1 118 12 17 ];
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 120 8 ]
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_120_8_130_8_if_stmt:
+        %tmp.7 = lgetv %accel.1;
+        symbol [ accel %tmp.7 120 12 17 ];
+        %tmp.8 = null;
+        %tmp.9 = ne %tmp.7 %tmp.8;
+        bf %tmp.9 @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_120_8_130_8_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_120_8_130_8_if_true:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_120_27_130_8_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 121 12 ]
+        [ "_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_120_27_130_8_start" "_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_120_27_130_8_stop" ]
+        %count.2 = local;
+        symbol [ count %count.2 121 16 21 ];
+        %tmp.10 = lgetv %accel.1;
+        symbol [ accel %tmp.10 121 24 29 ];
+        %tmp.11 = as %tmp.10 { (!Null) };
+        symbol [ x %tmp.12 121 30 31 ];
+        %tmp.12 = getv %tmp.11 :x;
+        symbol [ size %tmp.13 121 32 36 ];
+        %tmp.13 = getv function %tmp.12 :size;
+        %tmp.14 = invoke %tmp.12 %tmp.13();
+        lputv %count.2 %tmp.14;
+        symbol [ count %count.2 121 16 21 ];
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 122 12 ]
+        symbol [ sampleCount %tmp.15 122 12 23 ];
+        %tmp.15 = getv self :sampleCount;
+        %tmp.16 = lgetv %count.2;
+        symbol [ count %tmp.16 122 27 32 ];
+        %tmp.17 = add %tmp.15 %tmp.16;
+        symbol [ sampleCount ? 122 12 23 ];
+        putv self :sampleCount dup %tmp.17;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 124 12 ]
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_124_12_129_12_if_stmt:
+        %tmp.18 = lgetv %count.2;
+        symbol [ count %tmp.18 124 16 21 ];
+        %tmp.19 = 0;
+        %tmp.20 = gt %tmp.18 %tmp.19;
+        bf %tmp.20 @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_124_12_129_12_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_124_12_129_12_if_true:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_124_27_129_12_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 125 16 ]
+        [ "_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_124_27_129_12_start" "_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_124_27_129_12_stop" ]
+        %last.3 = local;
+        symbol [ last %last.3 125 20 24 ];
+        %tmp.21 = lgetv %count.2;
+        symbol [ count %tmp.21 125 27 32 ];
+        %tmp.22 = 1;
+        %tmp.23 = sub %tmp.21 %tmp.22;
+        lputv %last.3 %tmp.23;
+        symbol [ last %last.3 125 20 24 ];
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 126 16 ]
+        %tmp.24 = lgetv %accel.1;
+        symbol [ accel %tmp.24 126 25 30 ];
+        %tmp.25 = as %tmp.24 { (!Null) };
+        symbol [ x %tmp.26 126 31 32 ];
+        %tmp.26 = getv %tmp.25 :x;
+        %tmp.27 = lgetv %last.3;
+        symbol [ last %tmp.27 126 33 37 ];
+        %tmp.28 = agetv %tmp.26 %tmp.27;
+        symbol [ toString %tmp.29 126 39 47 ];
+        %tmp.29 = getv function %tmp.28 :toString;
+        %tmp.30 = invoke %tmp.28 %tmp.29();
+        symbol [ accelX ? 126 16 22 ];
+        putv self :accelX %tmp.30;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 127 16 ]
+        %tmp.31 = lgetv %accel.1;
+        symbol [ accel %tmp.31 127 25 30 ];
+        %tmp.32 = as %tmp.31 { (!Null) };
+        symbol [ y %tmp.33 127 31 32 ];
+        %tmp.33 = getv %tmp.32 :y;
+        %tmp.34 = lgetv %last.3;
+        symbol [ last %tmp.34 127 33 37 ];
+        %tmp.35 = agetv %tmp.33 %tmp.34;
+        symbol [ toString %tmp.36 127 39 47 ];
+        %tmp.36 = getv function %tmp.35 :toString;
+        %tmp.37 = invoke %tmp.35 %tmp.36();
+        symbol [ accelY ? 127 16 22 ];
+        putv self :accelY %tmp.37;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 128 16 ]
+        %tmp.38 = lgetv %accel.1;
+        symbol [ accel %tmp.38 128 25 30 ];
+        %tmp.39 = as %tmp.38 { (!Null) };
+        symbol [ z %tmp.40 128 31 32 ];
+        %tmp.40 = getv %tmp.39 :z;
+        %tmp.41 = lgetv %last.3;
+        symbol [ last %tmp.41 128 33 37 ];
+        %tmp.42 = agetv %tmp.40 %tmp.41;
+        symbol [ toString %tmp.43 128 39 47 ];
+        %tmp.43 = getv function %tmp.42 :toString;
+        %tmp.44 = invoke %tmp.42 %tmp.43();
+        symbol [ accelZ ? 128 16 22 ];
+        putv self :accelZ %tmp.44;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_124_27_129_12_stop:
+        goto @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_124_12_129_12_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_124_12_129_12_if_end:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_120_27_130_8_stop:
+        goto @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_120_8_130_8_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_120_8_130_8_if_end:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 132 8 ]
+        symbol [ WatchUi %tmp.45 132 8 15 ];
+        %tmp.45 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.46 132 16 29 ];
+        %tmp.46 = getv function %tmp.45 :requestUpdate;
+        invoke %tmp.45 %tmp.46();
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_116_57_133_4_stop:
+    }
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 135; @symbol_functiondef = [onPosition,135,13,23]; @symbol_param<0> = [info,135,24,28]; @symbol_param<0>_type<0> = [Position,135,32,40]; @symbol_param<0>_type<1> = [Info,135,41,45]; ]
+    function onPosition(info as Position.Info) as Void {
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_135_55_151_4_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 136 8 ]
+        symbol [ gpsCallbacks %tmp.3 136 8 20 ];
+        %tmp.3 = getv ? :gpsCallbacks;
+        %tmp.4 = add %tmp.3 1;
+        symbol [ gpsCallbacks ? 136 8 20 ];
+        putv self :gpsCallbacks dup %tmp.4;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 137 8 ]
+        [ "_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_135_55_151_4_start" "_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_135_55_151_4_stop" ]
+        %position.1 = local;
+        symbol [ position %position.1 137 12 20 ];
+        %tmp.5 = lgetv %info;
+        symbol [ info %tmp.5 137 23 27 ];
+        symbol [ position %tmp.6 137 28 36 ];
+        %tmp.6 = getv %tmp.5 :position;
+        lputv %position.1 %tmp.6;
+        symbol [ position %position.1 137 12 20 ];
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 139 8 ]
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_139_8_148_8_if_stmt:
+        %tmp.7 = lgetv %position.1;
+        symbol [ position %tmp.7 139 12 20 ];
+        %tmp.8 = null;
+        %tmp.9 = ne %tmp.7 %tmp.8;
+        bf %tmp.9 @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_139_8_148_8_if_else_false;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_139_8_148_8_if_true:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_139_30_144_8_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 140 12 ]
+        [ "_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_139_30_144_8_start" "_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_139_30_144_8_stop" ]
+        %coordinates.2 = local;
+        symbol [ coordinates %coordinates.2 140 16 27 ];
+        %tmp.10 = lgetv %position.1;
+        symbol [ position %tmp.10 140 30 38 ];
+        %tmp.11 = as %tmp.10 { (!Null) };
+        symbol [ toDegrees %tmp.12 140 39 48 ];
+        %tmp.12 = getv function %tmp.11 :toDegrees;
+        %tmp.13 = invoke %tmp.11 %tmp.12();
+        lputv %coordinates.2 %tmp.13;
+        symbol [ coordinates %coordinates.2 140 16 27 ];
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 141 12 ]
+        %tmp.14 = lgetv %coordinates.2;
+        symbol [ coordinates %tmp.14 141 23 34 ];
+        %tmp.15 = 0;
+        %tmp.16 = agetv %tmp.14 %tmp.15;
+        symbol [ format %tmp.17 141 38 44 ];
+        %tmp.17 = getv function %tmp.16 :format;
+        %tmp.18 = "%.5f";
+        %tmp.19 = invoke %tmp.16 %tmp.17(%tmp.18);
+        symbol [ latitude ? 141 12 20 ];
+        putv self :latitude %tmp.19;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 142 12 ]
+        %tmp.20 = lgetv %coordinates.2;
+        symbol [ coordinates %tmp.20 142 24 35 ];
+        %tmp.21 = 1;
+        %tmp.22 = agetv %tmp.20 %tmp.21;
+        symbol [ format %tmp.23 142 39 45 ];
+        %tmp.23 = getv function %tmp.22 :format;
+        %tmp.24 = "%.5f";
+        %tmp.25 = invoke %tmp.22 %tmp.23(%tmp.24);
+        symbol [ longitude ? 142 12 21 ];
+        putv self :longitude %tmp.25;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 143 12 ]
+        %tmp.26 = "Position available";
+        symbol [ gpsStatus ? 143 12 21 ];
+        putv self :gpsStatus %tmp.26;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_139_30_144_8_stop:
+        goto @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_139_8_148_8_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_139_8_148_8_if_else_false:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_144_15_148_8_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 145 12 ]
+        %tmp.27 = "No GPS position";
+        symbol [ gpsStatus ? 145 12 21 ];
+        putv self :gpsStatus %tmp.27;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 146 12 ]
+        %tmp.28 = "--";
+        symbol [ latitude ? 146 12 20 ];
+        putv self :latitude %tmp.28;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 147 12 ]
+        %tmp.29 = "--";
+        symbol [ longitude ? 147 12 21 ];
+        putv self :longitude %tmp.29;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_144_15_148_8_stop:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_139_8_148_8_if_end:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 150 8 ]
+        symbol [ WatchUi %tmp.30 150 8 15 ];
+        %tmp.30 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.31 150 16 29 ];
+        %tmp.31 = getv function %tmp.30 :requestUpdate;
+        invoke %tmp.30 %tmp.31();
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_135_55_151_4_stop:
+    }
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 153; @symbol_functiondef = [stop,153,13,17]; ]
+    function stop() as Void {
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_153_28_186_4_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 154 8 ]
+        [ "_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_153_28_186_4_start" "_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_153_28_186_4_stop" ]
+        %session.1 = local;
+        symbol [ session %session.1 154 12 19 ];
+        symbol [ _session %tmp.2 154 22 30 ];
+        %tmp.2 = getv ? :_session;
+        lputv %session.1 %tmp.2;
+        symbol [ session %session.1 154 12 19 ];
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 156 8 ]
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_156_8_158_8_if_stmt:
+        %tmp.3 = lgetv %session.1;
+        symbol [ session %tmp.3 156 12 19 ];
+        %tmp.4 = null;
+        %tmp.5 = eq %tmp.3 %tmp.4;
+        bf %tmp.5 @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_156_8_158_8_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_156_8_158_8_if_true:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_156_29_158_8_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 157 12 ]
+        ret ?;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_156_29_158_8_stop:
+        goto @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_156_8_158_8_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_156_8_158_8_if_end:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 160 8 ]
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_160_8_166_8_if_stmt:
+        %tmp.6 = lgetv %session.1;
+        symbol [ session %tmp.6 160 12 19 ];
+        symbol [ isRecording %tmp.7 160 20 31 ];
+        %tmp.7 = getv function %tmp.6 :isRecording;
+        %tmp.8 = invoke %tmp.6 %tmp.7();
+        bf %tmp.8 @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_160_8_166_8_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_160_8_166_8_if_true:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_160_35_166_8_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 161 12 ]
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_161_12_165_12_if_stmt:
+        %tmp.9 = lgetv %session.1;
+        symbol [ session %tmp.9 161 17 24 ];
+        symbol [ stop %tmp.10 161 25 29 ];
+        %tmp.10 = getv function %tmp.9 :stop;
+        %tmp.11 = invoke %tmp.9 %tmp.10();
+        %tmp.12 = not %tmp.11;
+        bf %tmp.12 @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_161_12_165_12_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_161_12_165_12_if_true:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_161_33_165_12_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 162 16 ]
+        %tmp.13 = "Stop failed";
+        symbol [ status ? 162 16 22 ];
+        putv self :status %tmp.13;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 163 16 ]
+        symbol [ WatchUi %tmp.14 163 16 23 ];
+        %tmp.14 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.15 163 24 37 ];
+        %tmp.15 = getv function %tmp.14 :requestUpdate;
+        invoke %tmp.14 %tmp.15();
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 164 16 ]
+        ret ?;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_161_33_165_12_stop:
+        goto @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_161_12_165_12_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_161_12_165_12_if_end:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_160_35_166_8_stop:
+        goto @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_160_8_166_8_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_160_8_166_8_if_end:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 168 8 ]
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_168_8_173_8_if_stmt:
+        symbol [ running %tmp.17 168 12 19 ];
+        %tmp.17 = getv ? :running;
+        bf %tmp.17 @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_168_8_173_8_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_168_8_173_8_if_true:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_168_21_173_8_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 169 12 ]
+        symbol [ Sensor %tmp.18 169 12 18 ];
+        %tmp.18 = getm $.Toybox.Sensor;
+        symbol [ unregisterSensorDataListener %tmp.19 169 19 47 ];
+        %tmp.19 = getv function %tmp.18 :unregisterSensorDataListener;
+        invoke %tmp.18 %tmp.19();
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 170 12 ]
+        symbol [ Position %tmp.20 170 12 20 ];
+        %tmp.20 = getm $.Toybox.Position;
+        symbol [ enableLocationEvents %tmp.21 170 21 41 ];
+        %tmp.21 = getv function %tmp.20 :enableLocationEvents;
+        symbol [ Position %tmp.22 171 16 24 ];
+        %tmp.22 = getm $.Toybox.Position;
+        symbol [ LOCATION_DISABLE %tmp.23 171 25 41 ];
+        %tmp.23 = getv %tmp.22 :LOCATION_DISABLE;
+        %tmp.24 = null;
+        invoke %tmp.20 %tmp.21(%tmp.23, %tmp.24);
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_168_21_173_8_stop:
+        goto @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_168_8_173_8_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_168_8_173_8_if_end:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 175 8 ]
+        %tmp.25 = false;
+        symbol [ running ? 175 8 15 ];
+        putv self :running %tmp.25;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 177 8 ]
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_177_8_183_8_if_stmt:
+        %tmp.26 = lgetv %session.1;
+        symbol [ session %tmp.26 177 12 19 ];
+        symbol [ save %tmp.27 177 20 24 ];
+        %tmp.27 = getv function %tmp.26 :save;
+        %tmp.28 = invoke %tmp.26 %tmp.27();
+        bf %tmp.28 @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_177_8_183_8_if_else_false;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_177_8_183_8_if_true:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_177_28_181_8_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 178 12 ]
+        %tmp.29 = "Saved";
+        symbol [ status ? 178 12 18 ];
+        putv self :status %tmp.29;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 179 12 ]
+        %tmp.30 = null;
+        symbol [ _session ? 179 12 20 ];
+        putv self :_session %tmp.30;
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 180 12 ]
+        %tmp.31 = null;
+        symbol [ _logger ? 180 12 19 ];
+        putv self :_logger %tmp.31;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_177_28_181_8_stop:
+        goto @_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_177_8_183_8_if_end;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_177_8_183_8_if_else_false:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_181_15_183_8_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 182 12 ]
+        %tmp.32 = "Save failed - retry";
+        symbol [ status ? 182 12 18 ];
+        putv self :status %tmp.32;
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_181_15_183_8_stop:
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_177_8_183_8_if_end:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc" 185 8 ]
+        symbol [ WatchUi %tmp.33 185 8 15 ];
+        %tmp.33 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.34 185 16 29 ];
+        %tmp.34 = getv function %tmp.33 :requestUpdate;
+        invoke %tmp.33 %tmp.34();
+_Users_jacklondon_Desktop_16722_16722Final_source_SensorManager_mc_153_28_186_4_stop:
+    }
+}
+[ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/SensorManager.mc"; @line = 1; ]
+<init> {
+}

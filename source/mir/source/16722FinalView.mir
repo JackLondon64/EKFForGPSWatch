@@ -1,0 +1,313 @@
+[ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Graphics,1,14,22]; ]
+import Toybox.Graphics;
+[ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [Lang,2,14,18]; ]
+import Toybox.Lang;
+[ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [WatchUi,3,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc"; @line = 5; @symbol_classdef = [_16722FinalView,5,6,21]; @symbol_extends<0> = [WatchUi,5,30,37]; @symbol_extends<1> = [View,5,38,42]; ]
+class _16722FinalView extends WatchUi.View {
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc"; @line = 5; ]
+    <init> {
+    }
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc"; @line = 5; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc"; @line = 6; @symbol_functiondef = [initialize,6,13,23]; ]
+    function initialize() as Void {
+_Users_jacklondon_Desktop_16722_16722Final_source_16722FinalView_mc_6_26_8_4_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc" 7 8 ]
+        symbol [ View %tmp.2 7 8 12 ];
+        %tmp.2 = getv ? :View;
+        symbol [ initialize %tmp.3 7 13 23 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+_Users_jacklondon_Desktop_16722_16722Final_source_16722FinalView_mc_6_26_8_4_stop:
+    }
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc"; @line = 10; @symbol_functiondef = [onUpdate,10,13,21]; @symbol_param<0> = [dc,10,22,24]; @symbol_param<0>_type<0> = [Graphics,10,28,36]; @symbol_param<0>_type<1> = [Dc,10,37,39]; ]
+    function onUpdate(dc as Graphics.Dc) as Void {
+_Users_jacklondon_Desktop_16722_16722Final_source_16722FinalView_mc_10_49_29_4_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc" 11 8 ]
+        [ "_Users_jacklondon_Desktop_16722_16722Final_source_16722FinalView_mc_10_49_29_4_start" "_Users_jacklondon_Desktop_16722_16722Final_source_16722FinalView_mc_10_49_29_4_stop" ]
+        %sensors.1 = local;
+        symbol [ sensors %sensors.1 11 12 19 ];
+        %tmp.1 = self;
+        symbol [ getApp %tmp.2 11 22 28 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ sensors %tmp.4 11 31 38 ];
+        %tmp.4 = getv %tmp.3 :sensors;
+        lputv %sensors.1 %tmp.4;
+        symbol [ sensors %sensors.1 11 12 19 ];
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc" 12 8 ]
+        [ "_Users_jacklondon_Desktop_16722_16722Final_source_16722FinalView_mc_10_49_29_4_start" "_Users_jacklondon_Desktop_16722_16722Final_source_16722FinalView_mc_10_49_29_4_stop" ]
+        %x.2 = local;
+        symbol [ x %x.2 12 12 13 ];
+        %tmp.5 = lgetv %dc;
+        symbol [ dc %tmp.5 12 16 18 ];
+        symbol [ getWidth %tmp.6 12 19 27 ];
+        %tmp.6 = getv function %tmp.5 :getWidth;
+        %tmp.7 = invoke %tmp.5 %tmp.6();
+        %tmp.8 = 2;
+        %tmp.9 = div %tmp.7 %tmp.8;
+        lputv %x.2 %tmp.9;
+        symbol [ x %x.2 12 12 13 ];
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc" 13 8 ]
+        [ "_Users_jacklondon_Desktop_16722_16722Final_source_16722FinalView_mc_10_49_29_4_start" "_Users_jacklondon_Desktop_16722_16722Final_source_16722FinalView_mc_10_49_29_4_stop" ]
+        %y.3 = local;
+        symbol [ y %y.3 13 12 13 ];
+        %tmp.10 = lgetv %dc;
+        symbol [ dc %tmp.10 13 16 18 ];
+        symbol [ getHeight %tmp.11 13 19 28 ];
+        %tmp.11 = getv function %tmp.10 :getHeight;
+        %tmp.12 = invoke %tmp.10 %tmp.11();
+        %tmp.13 = 2;
+        %tmp.14 = div %tmp.12 %tmp.13;
+        lputv %y.3 %tmp.14;
+        symbol [ y %y.3 13 12 13 ];
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc" 15 8 ]
+        %tmp.15 = lgetv %dc;
+        symbol [ dc %tmp.15 15 8 10 ];
+        symbol [ setColor %tmp.16 15 11 19 ];
+        %tmp.16 = getv function %tmp.15 :setColor;
+        symbol [ Graphics %tmp.17 15 20 28 ];
+        %tmp.17 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.18 15 29 40 ];
+        %tmp.18 = getv %tmp.17 :COLOR_WHITE;
+        symbol [ Graphics %tmp.19 15 42 50 ];
+        %tmp.19 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.20 15 51 62 ];
+        %tmp.20 = getv %tmp.19 :COLOR_BLACK;
+        invoke %tmp.15 %tmp.16(%tmp.18, %tmp.20);
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc" 16 8 ]
+        %tmp.21 = lgetv %dc;
+        symbol [ dc %tmp.21 16 8 10 ];
+        symbol [ clear %tmp.22 16 11 16 ];
+        %tmp.22 = getv function %tmp.21 :clear;
+        invoke %tmp.21 %tmp.22();
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc" 18 8 ]
+        %tmp.23 = self;
+        symbol [ drawLine %tmp.24 18 8 16 ];
+        %tmp.24 = getv function %tmp.23 :drawLine;
+        %tmp.25 = lgetv %dc;
+        symbol [ dc %tmp.25 18 17 19 ];
+        %tmp.26 = lgetv %x.2;
+        symbol [ x %tmp.26 18 21 22 ];
+        %tmp.27 = lgetv %y.3;
+        symbol [ y %tmp.27 18 24 25 ];
+        %tmp.28 = 160;
+        %tmp.29 = sub %tmp.27 %tmp.28;
+        %tmp.30 = lgetv %sensors.1;
+        symbol [ sensors %tmp.30 18 33 40 ];
+        symbol [ status %tmp.31 18 41 47 ];
+        %tmp.31 = getv %tmp.30 :status;
+        invoke %tmp.23 %tmp.24(%tmp.25, %tmp.26, %tmp.29, %tmp.31);
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc" 19 8 ]
+        %tmp.32 = self;
+        symbol [ drawLine %tmp.33 19 8 16 ];
+        %tmp.33 = getv function %tmp.32 :drawLine;
+        %tmp.34 = lgetv %dc;
+        symbol [ dc %tmp.34 19 17 19 ];
+        %tmp.35 = lgetv %x.2;
+        symbol [ x %tmp.35 19 21 22 ];
+        %tmp.36 = lgetv %y.3;
+        symbol [ y %tmp.36 19 24 25 ];
+        %tmp.37 = 125;
+        %tmp.38 = sub %tmp.36 %tmp.37;
+        %tmp.39 = "Batches: ";
+        %tmp.40 = lgetv %sensors.1;
+        symbol [ sensors %tmp.40 20 26 33 ];
+        symbol [ motionCallbacks %tmp.41 20 34 49 ];
+        %tmp.41 = getv %tmp.40 :motionCallbacks;
+        %tmp.42 = add %tmp.39 %tmp.41;
+        %tmp.43 = "  Samples: ";
+        %tmp.44 = add %tmp.42 %tmp.43;
+        %tmp.45 = lgetv %sensors.1;
+        symbol [ sensors %tmp.45 20 68 75 ];
+        symbol [ sampleCount %tmp.46 20 76 87 ];
+        %tmp.46 = getv %tmp.45 :sampleCount;
+        %tmp.47 = add %tmp.44 %tmp.46;
+        invoke %tmp.32 %tmp.33(%tmp.34, %tmp.35, %tmp.38, %tmp.47);
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc" 21 8 ]
+        %tmp.48 = self;
+        symbol [ drawLine %tmp.49 21 8 16 ];
+        %tmp.49 = getv function %tmp.48 :drawLine;
+        %tmp.50 = lgetv %dc;
+        symbol [ dc %tmp.50 21 17 19 ];
+        %tmp.51 = lgetv %x.2;
+        symbol [ x %tmp.51 21 21 22 ];
+        %tmp.52 = lgetv %y.3;
+        symbol [ y %tmp.52 21 24 25 ];
+        %tmp.53 = 90;
+        %tmp.54 = sub %tmp.52 %tmp.53;
+        %tmp.55 = "X: ";
+        %tmp.56 = lgetv %sensors.1;
+        symbol [ sensors %tmp.56 21 40 47 ];
+        symbol [ accelX %tmp.57 21 48 54 ];
+        %tmp.57 = getv %tmp.56 :accelX;
+        %tmp.58 = add %tmp.55 %tmp.57;
+        %tmp.59 = " mg";
+        %tmp.60 = add %tmp.58 %tmp.59;
+        invoke %tmp.48 %tmp.49(%tmp.50, %tmp.51, %tmp.54, %tmp.60);
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc" 22 8 ]
+        %tmp.61 = self;
+        symbol [ drawLine %tmp.62 22 8 16 ];
+        %tmp.62 = getv function %tmp.61 :drawLine;
+        %tmp.63 = lgetv %dc;
+        symbol [ dc %tmp.63 22 17 19 ];
+        %tmp.64 = lgetv %x.2;
+        symbol [ x %tmp.64 22 21 22 ];
+        %tmp.65 = lgetv %y.3;
+        symbol [ y %tmp.65 22 24 25 ];
+        %tmp.66 = 60;
+        %tmp.67 = sub %tmp.65 %tmp.66;
+        %tmp.68 = "Y: ";
+        %tmp.69 = lgetv %sensors.1;
+        symbol [ sensors %tmp.69 22 40 47 ];
+        symbol [ accelY %tmp.70 22 48 54 ];
+        %tmp.70 = getv %tmp.69 :accelY;
+        %tmp.71 = add %tmp.68 %tmp.70;
+        %tmp.72 = " mg";
+        %tmp.73 = add %tmp.71 %tmp.72;
+        invoke %tmp.61 %tmp.62(%tmp.63, %tmp.64, %tmp.67, %tmp.73);
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc" 23 8 ]
+        %tmp.74 = self;
+        symbol [ drawLine %tmp.75 23 8 16 ];
+        %tmp.75 = getv function %tmp.74 :drawLine;
+        %tmp.76 = lgetv %dc;
+        symbol [ dc %tmp.76 23 17 19 ];
+        %tmp.77 = lgetv %x.2;
+        symbol [ x %tmp.77 23 21 22 ];
+        %tmp.78 = lgetv %y.3;
+        symbol [ y %tmp.78 23 24 25 ];
+        %tmp.79 = 30;
+        %tmp.80 = sub %tmp.78 %tmp.79;
+        %tmp.81 = "Z: ";
+        %tmp.82 = lgetv %sensors.1;
+        symbol [ sensors %tmp.82 23 40 47 ];
+        symbol [ accelZ %tmp.83 23 48 54 ];
+        %tmp.83 = getv %tmp.82 :accelZ;
+        %tmp.84 = add %tmp.81 %tmp.83;
+        %tmp.85 = " mg";
+        %tmp.86 = add %tmp.84 %tmp.85;
+        invoke %tmp.74 %tmp.75(%tmp.76, %tmp.77, %tmp.80, %tmp.86);
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc" 24 8 ]
+        %tmp.87 = self;
+        symbol [ drawLine %tmp.88 24 8 16 ];
+        %tmp.88 = getv function %tmp.87 :drawLine;
+        %tmp.89 = lgetv %dc;
+        symbol [ dc %tmp.89 24 17 19 ];
+        %tmp.90 = lgetv %x.2;
+        symbol [ x %tmp.90 24 21 22 ];
+        %tmp.91 = lgetv %y.3;
+        symbol [ y %tmp.91 24 24 25 ];
+        %tmp.92 = 10;
+        %tmp.93 = add %tmp.91 %tmp.92;
+        %tmp.94 = "GPS callbacks: ";
+        %tmp.95 = lgetv %sensors.1;
+        symbol [ sensors %tmp.95 24 52 59 ];
+        symbol [ gpsCallbacks %tmp.96 24 60 72 ];
+        %tmp.96 = getv %tmp.95 :gpsCallbacks;
+        %tmp.97 = add %tmp.94 %tmp.96;
+        invoke %tmp.87 %tmp.88(%tmp.89, %tmp.90, %tmp.93, %tmp.97);
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc" 25 8 ]
+        %tmp.98 = self;
+        symbol [ drawLine %tmp.99 25 8 16 ];
+        %tmp.99 = getv function %tmp.98 :drawLine;
+        %tmp.100 = lgetv %dc;
+        symbol [ dc %tmp.100 25 17 19 ];
+        %tmp.101 = lgetv %x.2;
+        symbol [ x %tmp.101 25 21 22 ];
+        %tmp.102 = lgetv %y.3;
+        symbol [ y %tmp.102 25 24 25 ];
+        %tmp.103 = 40;
+        %tmp.104 = add %tmp.102 %tmp.103;
+        %tmp.105 = lgetv %sensors.1;
+        symbol [ sensors %tmp.105 25 32 39 ];
+        symbol [ gpsStatus %tmp.106 25 40 49 ];
+        %tmp.106 = getv %tmp.105 :gpsStatus;
+        invoke %tmp.98 %tmp.99(%tmp.100, %tmp.101, %tmp.104, %tmp.106);
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc" 26 8 ]
+        %tmp.107 = self;
+        symbol [ drawLine %tmp.108 26 8 16 ];
+        %tmp.108 = getv function %tmp.107 :drawLine;
+        %tmp.109 = lgetv %dc;
+        symbol [ dc %tmp.109 26 17 19 ];
+        %tmp.110 = lgetv %x.2;
+        symbol [ x %tmp.110 26 21 22 ];
+        %tmp.111 = lgetv %y.3;
+        symbol [ y %tmp.111 26 24 25 ];
+        %tmp.112 = 70;
+        %tmp.113 = add %tmp.111 %tmp.112;
+        %tmp.114 = "Lat: ";
+        %tmp.115 = lgetv %sensors.1;
+        symbol [ sensors %tmp.115 26 42 49 ];
+        symbol [ latitude %tmp.116 26 50 58 ];
+        %tmp.116 = getv %tmp.115 :latitude;
+        %tmp.117 = add %tmp.114 %tmp.116;
+        invoke %tmp.107 %tmp.108(%tmp.109, %tmp.110, %tmp.113, %tmp.117);
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc" 27 8 ]
+        %tmp.118 = self;
+        symbol [ drawLine %tmp.119 27 8 16 ];
+        %tmp.119 = getv function %tmp.118 :drawLine;
+        %tmp.120 = lgetv %dc;
+        symbol [ dc %tmp.120 27 17 19 ];
+        %tmp.121 = lgetv %x.2;
+        symbol [ x %tmp.121 27 21 22 ];
+        %tmp.122 = lgetv %y.3;
+        symbol [ y %tmp.122 27 24 25 ];
+        %tmp.123 = 100;
+        %tmp.124 = add %tmp.122 %tmp.123;
+        %tmp.125 = "Lon: ";
+        %tmp.126 = lgetv %sensors.1;
+        symbol [ sensors %tmp.126 27 43 50 ];
+        symbol [ longitude %tmp.127 27 51 60 ];
+        %tmp.127 = getv %tmp.126 :longitude;
+        %tmp.128 = add %tmp.125 %tmp.127;
+        invoke %tmp.118 %tmp.119(%tmp.120, %tmp.121, %tmp.124, %tmp.128);
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc" 28 8 ]
+        %tmp.129 = self;
+        symbol [ drawLine %tmp.130 28 8 16 ];
+        %tmp.130 = getv function %tmp.129 :drawLine;
+        %tmp.131 = lgetv %dc;
+        symbol [ dc %tmp.131 28 17 19 ];
+        %tmp.132 = lgetv %x.2;
+        symbol [ x %tmp.132 28 21 22 ];
+        %tmp.133 = lgetv %y.3;
+        symbol [ y %tmp.133 28 24 25 ];
+        %tmp.134 = 140;
+        %tmp.135 = add %tmp.133 %tmp.134;
+        %tmp.136 = "START: start / stop";
+        invoke %tmp.129 %tmp.130(%tmp.131, %tmp.132, %tmp.135, %tmp.136);
+_Users_jacklondon_Desktop_16722_16722Final_source_16722FinalView_mc_10_49_29_4_stop:
+    }
+    [ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc"; @line = 31; @symbol_functiondef = [drawLine,31,21,29]; @symbol_param<0> = [dc,31,30,32]; @symbol_param<0>_type<0> = [Graphics,31,36,44]; @symbol_param<0>_type<1> = [Dc,31,45,47]; @symbol_param<1> = [x,31,49,50]; @symbol_param<1>_type<0> = [Number,31,54,60]; @symbol_param<2> = [y,32,30,31]; @symbol_param<2>_type<0> = [Number,32,35,41]; @symbol_param<3> = [text,32,43,47]; @symbol_param<3>_type<0> = [String,32,51,57]; ]
+    private
+    function drawLine(dc as Graphics.Dc, x as Number, y as Number, text as String) as Void {
+_Users_jacklondon_Desktop_16722_16722Final_source_16722FinalView_mc_32_67_35_4_start:
+[ "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc" 33 8 ]
+        %tmp.1 = lgetv %dc;
+        symbol [ dc %tmp.1 33 8 10 ];
+        symbol [ drawText %tmp.2 33 11 19 ];
+        %tmp.2 = getv function %tmp.1 :drawText;
+        %tmp.3 = lgetv %x;
+        symbol [ x %tmp.3 33 20 21 ];
+        %tmp.4 = lgetv %y;
+        symbol [ y %tmp.4 33 23 24 ];
+        symbol [ Graphics %tmp.5 33 26 34 ];
+        %tmp.5 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.6 33 35 45 ];
+        %tmp.6 = getv %tmp.5 :FONT_XTINY;
+        %tmp.7 = lgetv %text;
+        symbol [ text %tmp.7 33 47 51 ];
+        symbol [ Graphics %tmp.8 34 20 28 ];
+        %tmp.8 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.9 34 29 48 ];
+        %tmp.9 = getv %tmp.8 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.1 %tmp.2(%tmp.3, %tmp.4, %tmp.6, %tmp.7, %tmp.9);
+_Users_jacklondon_Desktop_16722_16722Final_source_16722FinalView_mc_32_67_35_4_stop:
+    }
+}
+[ @file = "/Users/jacklondon/Desktop/16722/16722Final/source/16722FinalView.mc"; @line = 1; ]
+<init> {
+}
